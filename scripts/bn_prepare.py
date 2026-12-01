@@ -64,7 +64,8 @@ def process_day(day: str, args) -> dict:
     l = smoothed_return(mid, args.k)
     ends = valid_ends(seg_k, args.W, args.k, row_ok)
     hor = (ts_k[ends + args.k] - ts_k[ends]) / US
-    rep.update(n_valid_ends=int(len(ends)), median_horizon_s=float(np.median(hor)) if len(ends) else None,
+    rep.update(n_valid_ends=int(len(ends)),
+               frac_valid_of_kept_after_first_hour=float(len(ends) / max(1, after_first_hour.sum())), median_horizon_s=float(np.median(hor)) if len(ends) else None,
                mid_mean=float(mid.mean()), spread_median_bps=float(np.median((X_k[:, 0] - X_k[:, 2]) / mid) * 1e4),
                seconds=float(time.time() - t0))
     PROC.mkdir(parents=True, exist_ok=True)
@@ -116,6 +117,10 @@ def main() -> None:
             n_gaps=sum(d["gaps"]["n_gaps"] for d in days),
             rows_dropped_min_trailing=sum(d["rows_dropped_min_trailing"] for d in days),
             n_valid_ends=int(len(l_all)),
+            frac_valid_of_kept_after_first_hour=float(len(l_all) / sum(
+                d["n_kept"] - d["rows_first_hour"] for d in days)),
+            max_gap_s=max(d["gaps"]["max_gap_s"] for d in days),
+            max_gap_frac_of_day=max(d["gaps"]["frac_of_day"] for d in days),
             median_horizon_s=float(np.median(np.concatenate(hors[part]))),
             class_frac=dict(down=float((y == 0).mean()), stationary=float((y == 1).mean()),
                             up=float((y == 2).mean())),

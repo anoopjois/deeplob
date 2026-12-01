@@ -1,0 +1,7 @@
+{
+  "start": "2025-01-01",
+  "seed": 0,
+  "script": "tardis_download.py",
+  "git_hash": "9185a828d15f2cccb0c048940f59e4f24ee4971c",
+  "time": "2026-12-01T16:34:57+00:00"
+}

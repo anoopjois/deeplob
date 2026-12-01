@@ -1,0 +1,352 @@
+{
+  "days": [
+    "2025-01-01",
+    "2025-02-01",
+    "2025-03-01",
+    "2025-04-01",
+    "2025-05-01",
+    "2025-06-01",
+    "2025-07-01",
+    "2025-08-01",
+    "2025-09-01",
+    "2025-10-01",
+    "2025-11-01",
+    "2025-12-01",
+    "2026-01-01",
+    "2026-02-01",
+    "2026-03-01",
+    "2026-04-01",
+    "2026-05-01",
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
+  ],
+  "files": [
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-01-01",
+      "bytes": 27514056,
+      "sha256": "f634b6b27146ba4505dcb445dd185a62857f0f1d931bdb87c4adfe8f84c08670",
+      "path": "data/tardis/book_snapshot_25/2025-01-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-01-01",
+      "bytes": 12827976,
+      "sha256": "d0d9ba2575712e6ffce196c722c2c3beadf881763a55149b4c036d76fb96ed85",
+      "path": "data/tardis/trades/2025-01-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-02-01",
+      "bytes": 29771973,
+      "sha256": "2128403d019933161dbab58f4c85dd79f227a7af37ae4e3a33559f01f8df1bd0",
+      "path": "data/tardis/book_snapshot_25/2025-02-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-02-01",
+      "bytes": 20285003,
+      "sha256": "7f6aca2dca689e206d0ab25f0ecc3f41c6ccd16dffbcba21f209a592f24cc97f",
+      "path": "data/tardis/trades/2025-02-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-03-01",
+      "bytes": 49578141,
+      "sha256": "9d7aafa8f6d4492db06c463d5febca6a8a82b74ce99847ed0fd0ec4222de031a",
+      "path": "data/tardis/book_snapshot_25/2025-03-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-03-01",
+      "bytes": 31748449,
+      "sha256": "28ede02cd777138a99c73b3263cd2ed658dbc60aa1e47d9844fb7f23023dccfe",
+      "path": "data/tardis/trades/2025-03-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-04-01",
+      "bytes": 51774482,
+      "sha256": "b9f1f99b1abe6e6a40fd042848cea31954a968979ea7cdd9a856a38d8ac35eb3",
+      "path": "data/tardis/book_snapshot_25/2025-04-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-04-01",
+      "bytes": 29344040,
+      "sha256": "4abbe4479af43cdb7b826395fb5459cf8dbe99806363bc14d4a0d5605e5dbbdd",
+      "path": "data/tardis/trades/2025-04-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-05-01",
+      "bytes": 36041409,
+      "sha256": "0ef5860763507a23eefecc5b1422dadf6a5dc14502a9890531ca8c4a75079031",
+      "path": "data/tardis/book_snapshot_25/2025-05-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-05-01",
+      "bytes": 23471851,
+      "sha256": "a40df3965d9248a989719bd420c19d3643464a13a6385fafc48fd0742340ef0f",
+      "path": "data/tardis/trades/2025-05-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-06-01",
+      "bytes": 30339556,
+      "sha256": "213b05cc7106851e9bc1192711e3e12baa5d5093439bda41660a1a7afa2cbf2e",
+      "path": "data/tardis/book_snapshot_25/2025-06-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-06-01",
+      "bytes": 15939287,
+      "sha256": "a5aea737b33a7365c1d3a0471273b7bf10e701311b53057af427b56097d9db48",
+      "path": "data/tardis/trades/2025-06-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-07-01",
+      "bytes": 37298258,
+      "sha256": "397bbc439f54408d4b44c91b667966363573de9bae63e901786abbc2d5e732cc",
+      "path": "data/tardis/book_snapshot_25/2025-07-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-07-01",
+      "bytes": 17072736,
+      "sha256": "833f111a1d664abd5b7b5a059510899fd86d1797ee8098305f2461e2e338b17e",
+      "path": "data/tardis/trades/2025-07-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-08-01",
+      "bytes": 74068598,
+      "sha256": "14681fc10fa09700209c134a615bff502c4207787844030c800254940211e18c",
+      "path": "data/tardis/book_snapshot_25/2025-08-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-08-01",
+      "bytes": 32033932,
+      "sha256": "a6679d2519500938bc9e63f37eeeaf3599fd3012c95325b541640a294d31aff4",
+      "path": "data/tardis/trades/2025-08-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-09-01",
+      "bytes": 57995077,
+      "sha256": "38173c6fd38e271c4b62067e0dd3f6d351e0361b5d5ceb97f50970bee84a49ca",
+      "path": "data/tardis/book_snapshot_25/2025-09-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-09-01",
+      "bytes": 21608002,
+      "sha256": "73ecfaa10e83870dd8d5a0bbb0376064822be2323b36a998dd709285ade37249",
+      "path": "data/tardis/trades/2025-09-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-10-01",
+      "bytes": 45969614,
+      "sha256": "27e48a22f4e9eb39887da3f54a64273e8c421288a84d333227363fe83c00dfdb",
+      "path": "data/tardis/book_snapshot_25/2025-10-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-10-01",
+      "bytes": 25754654,
+      "sha256": "486468f26ec096f8af54c4b71a9530216e810826adbf29372c9fc15889271f5d",
+      "path": "data/tardis/trades/2025-10-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-11-01",
+      "bytes": 32949244,
+      "sha256": "b1a27cc44c68aeefd4583fac9ce98725bf9bec0fe7a7ef6226ca451364fd79c0",
+      "path": "data/tardis/book_snapshot_25/2025-11-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-11-01",
+      "bytes": 15111108,
+      "sha256": "23d886d7862f912521aaee78198afeb2630d0bee1023a28d0946b4945b5a9650",
+      "path": "data/tardis/trades/2025-11-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2025-12-01",
+      "bytes": 72830202,
+      "sha256": "1ca55f7b85ca1ee2274732c5d9388b5371ae5b135bf8e50b044955b9a8c84e96",
+      "path": "data/tardis/book_snapshot_25/2025-12-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2025-12-01",
+      "bytes": 55797317,
+      "sha256": "3b4301c6b772c4ebc0d91999f157bc62038b6aaa33c57e2be25f6e19161b9bcc",
+      "path": "data/tardis/trades/2025-12-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-01-01",
+      "bytes": 25334116,
+      "sha256": "20b9094d9c445d8f03a15d24c83dcdfafdc6bed16690de8d699f780fded56ee6",
+      "path": "data/tardis/book_snapshot_25/2026-01-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-01-01",
+      "bytes": 11224102,
+      "sha256": "5963f8f3727153b27d982e6e2c8cd4f06384beb17757e9e8b89d4490f89f7e92",
+      "path": "data/tardis/trades/2026-01-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-02-01",
+      "bytes": 65468995,
+      "sha256": "94b77a936f11f1f41283b6bf2fc574add3c8e535b3631e371218e90523f99a4a",
+      "path": "data/tardis/book_snapshot_25/2026-02-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-02-01",
+      "bytes": 55264738,
+      "sha256": "e97312e54ff58064dfa8fad5c2899808eedd98d4aea29d701308db2c06d6dcf0",
+      "path": "data/tardis/trades/2026-02-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-03-01",
+      "bytes": 48247856,
+      "sha256": "7d6d0bb210211de885744bc396605e3dc56761bbe8d09e615c343ea363b62661",
+      "path": "data/tardis/book_snapshot_25/2026-03-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-03-01",
+      "bytes": 39424524,
+      "sha256": "6c476f05ad9e4593bb586bb3bdf3f7ef17647791d10c8cc6f341c75ac06400e0",
+      "path": "data/tardis/trades/2026-03-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-04-01",
+      "bytes": 50491418,
+      "sha256": "2725c3445e7abd270f48a1b9a51d5967e927c48910fc8f380e376244f0bf55e6",
+      "path": "data/tardis/book_snapshot_25/2026-04-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-04-01",
+      "bytes": 25054052,
+      "sha256": "89c63587a140e815a5dd882e74fc61501e906a2a343a6b07ef8cb1da31f34eb1",
+      "path": "data/tardis/trades/2026-04-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-05-01",
+      "bytes": 33852701,
+      "sha256": "ea50aed9e062f26a4c93de398803a8eec22239d8f80cadef1970c856a96bb3a4",
+      "path": "data/tardis/book_snapshot_25/2026-05-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-05-01",
+      "bytes": 17002571,
+      "sha256": "b1de02eef9ad4a916ae15fb35812eff8208fd618dd9742aa7c9bcbd519333af0",
+      "path": "data/tardis/trades/2026-05-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-06-01",
+      "bytes": 47943958,
+      "sha256": "cb501b08b68aa039e43e6d0aec67b40731f84c48189ecb98a6653345766b087e",
+      "path": "data/tardis/book_snapshot_25/2026-06-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-06-01",
+      "bytes": 29496391,
+      "sha256": "72b6722704a695c6fd36663de458b2e3a24e29c9e922210e7d5ea708885e1fd9",
+      "path": "data/tardis/trades/2026-06-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-07-01",
+      "bytes": 51073071,
+      "sha256": "94e7b60ef6fb1df9476f3cef4bd78a0e0976c1ec87eadfb078a00ddb21a16f2e",
+      "path": "data/tardis/book_snapshot_25/2026-07-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-07-01",
+      "bytes": 27972950,
+      "sha256": "f994c1852e8e5dac29bd2cd98c9022eb50a8dcb96fb44c80342e0b64279e586b",
+      "path": "data/tardis/trades/2026-07-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-08-01",
+      "bytes": 19046622,
+      "sha256": "9eefa92f6fed19950b1a5524fce6776d763b3e7cc782b66fcd270d2eff4a6652",
+      "path": "data/tardis/book_snapshot_25/2026-08-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-08-01",
+      "bytes": 6338707,
+      "sha256": "95e59ad8bccee8768fe0370bc0f3e18ab3f65262fbe0089dfc0575c439ec26a9",
+      "path": "data/tardis/trades/2026-08-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-09-01",
+      "bytes": 43539172,
+      "sha256": "de493d9134bfc224c6b201f310042aa472839a13db95517cc76b302050e0bb14",
+      "path": "data/tardis/book_snapshot_25/2026-09-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-09-01",
+      "bytes": 24277959,
+      "sha256": "3fef1165d2683638a958d9b92745c442cdb2a8b0fdce77e2e22505da303eb8d3",
+      "path": "data/tardis/trades/2026-09-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-10-01",
+      "bytes": 39575067,
+      "sha256": "c7217f425f4b86536d2bf8583e3ee18f81c5df1b3d2dacb75131a73fefb86d95",
+      "path": "data/tardis/book_snapshot_25/2026-10-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-10-01",
+      "bytes": 18560179,
+      "sha256": "7641440ba8e6aee25700acd60f76902400a508488d174bb85f2cb161a770ecc6",
+      "path": "data/tardis/trades/2026-10-01.csv.gz"
+    },
+    {
+      "kind": "book_snapshot_25",
+      "day": "2026-11-01",
+      "bytes": 17240628,
+      "sha256": "682cca2ec3fd08cae0dd5e4bc2a1acb1b9f84600d9ff0940e8e5d50b8581fda4",
+      "path": "data/tardis/book_snapshot_25/2026-11-01.csv.gz"
+    },
+    {
+      "kind": "trades",
+      "day": "2026-11-01",
+      "bytes": 8601999,
+      "sha256": "a43c4a03695f6883a2cfc9e5f9aef1b0e0565f491643490903e0e82b786a0180",
+      "path": "data/tardis/trades/2026-11-01.csv.gz"
+    }
+  ],
+  "total_bytes": 1552156741
+}
