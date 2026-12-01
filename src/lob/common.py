@@ -41,7 +41,8 @@ def git_hash() -> str:
         h = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
     except subprocess.CalledProcessError:
         return "no-commit"
-    dirty = subprocess.call(["git", "diff", "--quiet", "HEAD"], cwd=ROOT) != 0
+    # results/ is excluded: scripts rewrite their own outputs, which says nothing about the code
+    dirty = subprocess.call(["git", "diff", "--quiet", "HEAD", "--", ".", ":(exclude)results"], cwd=ROOT) != 0
     return h + ("-dirty" if dirty else "")
 
 
