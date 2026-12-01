@@ -130,3 +130,7 @@ surprising. No claims beyond the numbers.
 11. Trading table gets a perfect-foresight row (true label, same trading rule and costs),
     reported on val now and on test in P7, with each model's mean bps as a fraction of it.
     It is never used for tuning.
+12. FI-2010 labels: recomputation reached only 0.677 match for the k=10 row (NOTES.md), below the
+    95% bar. Decision: keep the provided labels as ground truth (as the paper and official
+    code do); for straddle dropping and purges treat the k=10 label as looking 10 rows ahead.
+    The diagnostic goes into the README limitations.

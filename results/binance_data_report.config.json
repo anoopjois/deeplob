@@ -8,6 +8,6 @@
   "train_target": 200000,
   "gap_flag_frac": 0.05,
   "script": "bn_prepare.py",
-  "git_hash": "6cd42ba87193cf185f0167fe195cdd1e9c31c4e3-dirty",
-  "time": "2026-12-01T16:43:26+00:00"
+  "git_hash": "64c4f134338c24431eb0647e7a8e9b0fa2f448d1",
+  "time": "2026-12-01T17:01:08+00:00"
 }
