@@ -1,0 +1,7 @@
+{
+  "seed": 0,
+  "min_label_match": 0.95,
+  "script": "fi_prepare.py",
+  "git_hash": "eb6e10fc326d9acc0d3b51d80130560ce715a670",
+  "time": "2026-12-01T16:55:16+00:00"
+}
