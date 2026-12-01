@@ -1,0 +1,9 @@
+# Python 3.13 (.venv). Install: .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+pytest==9.2.0
+scikit-learn==1.9.1
+scipy==1.18.1
+torch==2.15.0
