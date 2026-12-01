@@ -28,3 +28,48 @@ Recomputed labels from DecPre mids on Train CF_7, within (stock, day) segments, 
 | 4 | 0.682 | 11 | B | 0 | 0.194 |
 
 Best match for the k=10 row: 0.677 (< 0.95 threshold), so the labels cannot be reproduced from the rows we have. Hypothesis (untested): the labels were computed from event-level mid-prices between the sampled rows (Ntakaris horizons 1, 2, 3, 5, 10 are in samples; the best-fit h rises in that pattern), which are not in the files. Decision 12: keep the provided labels as ground truth (as the paper and official code do); treat k=10 as 10 rows ahead for straddle dropping and purges. Goes into the README limitations.
+
+## DeepLOB: paper vs authors' code (checked 2026-12-01)
+Code read: github zcakhaa/DeepLOB-...-Limit-Order-Books. The first release (4adde33, 2020-01,
+`jupyter/run_train_represent.ipynb`) is the original Keras code. Later versions are
+`run_train_tensorflow-version1.ipynb` and `run_train_pytorch.ipynb` (ff14d7c, 2021-07).
+Paper: arXiv:1808.03668 (ar5iv text). Paper numbers are in config/paper_reference.json.
+
+| item | paper | original Keras code (4adde33) | later TF v1 / PyTorch code | this repo |
+|---|---|---|---|---|
+| conv filters | 16 | 32 | 32 | 16 (spec; configurable) |
+| Inception filters per branch | 32 | 64 | 64 | 32 (spec; configurable) |
+| Inception branches | 3 (1x1->3x1, 1x1->5x1, maxpool->1x1) | same 3 | same 3 | same 3 |
+| 4x1 conv padding | zero padding, time dim unchanged | 'same' | Keras 'same' / PyTorch none (time shrinks) | 'same', Keras-style 1 top / 2 bottom |
+| BatchNorm | not mentioned | none | PyTorch: after every conv | none |
+| Dropout | not mentioned | none | TF v1: MC dropout 0.2 before LSTM | none |
+| activation | LeakyReLU 0.01 | LeakyReLU 0.01 | same | LeakyReLU 0.01 |
+| optimiser | Adam lr 0.01, eps 1 | Adam lr 0.01, eps 1 | Adam lr 1e-4 | Adam lr 0.01, eps 1 (spec) |
+| batch size | 32 | 64 | 128 (TF v1) / 64 (PyTorch) | 32 (spec) |
+| early stopping | val accuracy, patience 20 (~100 epochs on FI-2010) | none: 200 epochs, validation_data = test set | checkpoint on val loss (TF v1) / val loss, 50 epochs (PyTorch) | val accuracy, patience 20, max 200 |
+| validation set | not stated for FI-2010 | the test set | last 20% of train file columns (stock-major, so mostly stock 5) | last 20% of each stock (Decision 9) |
+| input file | not stated | DecPre | DecPre | Zscore (spec) |
+| label row used | k = 10 for the table | column 3 (k = 50) in the "represent" notebook | k index 4 (k = 100) | row 0 (k = 10) |
+| windows across stock/day boundaries | not discussed | yes (whole concatenated file) | yes | dropped (main); also reported with straddles |
+| output | softmax | Dense softmax + categorical CE | PyTorch: softmax output fed to CrossEntropyLoss (double softmax) | logits + CrossEntropyLoss |
+| init | not stated | Keras defaults | framework defaults | Keras defaults (glorot, orthogonal recurrent, forget bias 1) |
+
+Parameter count: in the paper configuration (16/32), the model has 60,947 parameters, of which the
+LSTM is 41,472. The paper's "about 60,000" (Sec. IV.B) and Table III's "60k" therefore refer to the
+whole model. The code configuration (32/64) has 142,691. This suggests the paper's numbers come from
+a 16/32 model, even though every released code version is 32/64.
+
+Adam eps: Keras adds epsilon to sqrt(v) before bias correction, which makes the effective eps
+eps / sqrt(1 - beta2^t). With beta2 = 0.999 this exceeds 1 only during the first few thousand
+steps (about one FI-2010 epoch). PyTorch's eps = 1 is used here.
+
+Overfit check: with Adam lr 1e-3, the model memorises 256 random-label samples in about 150
+steps (tests/test_deeplob.py). With the spec optimiser (lr 0.01, eps 1) and full-batch updates
+it did not memorise them within 3000 steps: accuracy reached about 0.57, then collapsed back
+twice to the uniform-loss plateau.
+
+## MPS memory
+Without a periodic `torch.mps.synchronize()`, MPS driver memory grew by about 9.4 MB per training
+step. The first timing run hit an out-of-memory error at roughly 17 GB of driver allocations.
+`train_epoch` now syncs every 50 steps, which keeps driver memory flat (about 1.6 GB) at the same
+speed.

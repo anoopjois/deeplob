@@ -1,0 +1,54 @@
+{
+  "n_train_ends": 200530,
+  "n_val_ends": 49310,
+  "batch_size": 32,
+  "params": {
+    "block1": 2128,
+    "block2": 2608,
+    "block3": 4656,
+    "inc3": 3648,
+    "inc5": 5696,
+    "incp": 544,
+    "lstm": 41472,
+    "fc": 195,
+    "total": 60947
+  },
+  "devices": {
+    "mps": {
+      "train_epoch_s": 53.92447090148926,
+      "val_pass_s": 2.9408602714538574,
+      "epoch_total_s": 56.865331172943115,
+      "steps": 6267,
+      "s_per_step": 0.008604511074116684,
+      "train_loss_epoch1": 0.9299417481174886,
+      "train_acc_epoch1": 0.6124320550541066,
+      "val_acc_after_epoch1": 0.5800040559724194
+    },
+    "cpu": {
+      "train_epoch_s": 416.7178781032562,
+      "val_pass_s": 44.73316812515259,
+      "epoch_total_s": 461.4510462284088,
+      "steps": 6267,
+      "s_per_step": 0.06649399682515657,
+      "train_loss_epoch1": 0.9299604485613125,
+      "train_acc_epoch1": 0.6124320550541066,
+      "val_acc_after_epoch1": 0.5800040559724194
+    }
+  },
+  "torch_threads": 4,
+  "torch_version": "2.15.0",
+  "estimate": {
+    "device": "mps",
+    "epoch_s": 56.865331172943115,
+    "min_epochs": 21,
+    "paper_epochs": 100,
+    "max_epochs": 200,
+    "hours_at_min": 0.33171443184216814,
+    "hours_at_paper": 1.5795925325817533,
+    "hours_at_max": 3.1591850651635065,
+    "max_epochs_within_45min": 47,
+    "seeds_1_2_fit_45min_rule_at_min": true,
+    "seeds_1_2_fit_45min_rule_at_paper": false,
+    "note": "min = best epoch 1 then patience 20; paper = epochs the paper reports for FI-2010"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_source": "Zhang, Zohren, Roberts, DeepLOB, IEEE TSP 2019, arXiv:1808.03668. The only hand-entered numeric file (Decision 7).",
+  "fi2010_setup2_k10": {
+    "table": "Table II, 'Setup 2: Experiment Results for the FI-2010 Dataset', row DeepLOB, prediction horizon k = 10",
+    "setup": "Setup 2: days 1-7 train, days 8-10 test; NoAuction; k = 10",
+    "accuracy_pct": 84.47,
+    "precision_pct": 84.0,
+    "recall_pct": 84.47,
+    "f1_pct": 83.4,
+    "verified_verbatim": true,
+    "verification_note": "read verbatim from Table II text at ar5iv.labs.arxiv.org/html/1808.03668 (2026-12-01)"
+  },
+  "model": {
+    "params_lstm_stage": {
+      "value": 60000,
+      "quote": "We use 64 LSTM units in our work, resulting in about 60,000 parameters",
+      "section": "IV.B LSTM Module and Output",
+      "verified_verbatim": true
+    },
+    "params_dense_alternative": {
+      "value": 630000,
+      "quote": "one fully connected layer with 64 units would result in more than 630,000 parameters",
+      "section": "IV.B",
+      "verified_verbatim": true
+    },
+    "conv_filters": {
+      "value": 16,
+      "quote": "1x2@16 represents a convolutional layer with 16 filters",
+      "section": "Fig. 3 caption",
+      "verified_verbatim": true
+    },
+    "inception_filters": {
+      "value": 32,
+      "quote": "Inception@32 ... all convolutional layers have 32 filters in this module",
+      "section": "IV.B Inception Module",
+      "verified_verbatim": true
+    },
+    "params_total_table3": {
+      "value": 60000,
+      "quote": "DeepLOB ... 0.253 (ms) ... 60k (Number of parameters)",
+      "section": "Table III 'Average Computation Time of State-Of-The-Art Models'",
+      "verified_verbatim": true
+    }
+  },
+  "training": {
+    "adam_lr": {
+      "value": 0.01,
+      "section": "V.A",
+      "verified_verbatim": true
+    },
+    "adam_eps": {
+      "value": 1,
+      "section": "V.A",
+      "verified_verbatim": true
+    },
+    "batch_size": {
+      "value": 32,
+      "quote": "We train with mini-batches of size 32.",
+      "section": "V.A",
+      "verified_verbatim": true
+    },
+    "patience": {
+      "value": 20,
+      "section": "V.A",
+      "verified_verbatim": true
+    },
+    "fi2010_epochs_until_early_stop": {
+      "value": 100,
+      "quote": "This is about 100 epochs for the FI-2010 dataset",
+      "section": "V.A",
+      "verified_verbatim": true
+    }
+  },
+  "fi2010_validation_split": {
+    "stated": false,
+    "note": "no FI-2010 validation split stated in the paper; only LSE has one"
+  }
+}
