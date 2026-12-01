@@ -2,12 +2,12 @@
   "seed": 0,
   "W": 100,
   "k": 100,
-  "max_gap_us": 1000000,
+  "max_gap_us": 30000000,
   "norm_window_min": 60,
   "min_trailing": 1000,
   "train_target": 200000,
   "gap_flag_frac": 0.05,
   "script": "bn_prepare.py",
-  "git_hash": "9185a828d15f2cccb0c048940f59e4f24ee4971c-dirty",
-  "time": "2026-12-01T16:37:00+00:00"
+  "git_hash": "6cd42ba87193cf185f0167fe195cdd1e9c31c4e3-dirty",
+  "time": "2026-12-01T16:43:26+00:00"
 }

@@ -1,0 +1,8 @@
+{
+  "split": "val",
+  "seed": 0,
+  "k": 100,
+  "script": "bn_oracle.py",
+  "git_hash": "6cd42ba87193cf185f0167fe195cdd1e9c31c4e3-dirty",
+  "time": "2026-12-01T16:43:28+00:00"
+}

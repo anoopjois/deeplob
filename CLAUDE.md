@@ -22,7 +22,7 @@ Q3. Does either model's signal survive costs? Report the breakeven fee in bps pe
   config). Binance test days are not loaded by any code before the freeze (results/freeze.json).
 - Chronological splits only. Purge gap >= window + horizon between train/val/test. No window
   or label may straddle a stock boundary or day boundary (FI-2010) or an exchange-time gap
-  > 1 s (Binance).
+  > 30 s (Binance).
 - Device: mps if available, else cpu; float32 is fine.
 - Any job > ~2 min: run it in the background wrapped in caffeinate -i, log to
   logs/<name>.log, and give me an ETA first.
@@ -51,8 +51,8 @@ Q3. Does either model's signal survive costs? Report the breakeven fee in bps pe
   and .../trades/... for the same days (downloaded for later). Days: 2025-01-01 to the latest
   available first-of-month. Raw files in data/tardis/<kind>/YYYY-MM-DD.csv.gz.
 - Use the top 10 of the 25 levels. Order rows by exchange timestamp; keep local_timestamp.
-  Exchange-time gaps > 1 s split segments. Report the number of gaps > 1 s and the fraction of
-  each day's time they cover; flag any train/val day losing > 5%.
+  Exchange-time gaps > 30 s split segments. Report the number of gaps > 30 s and the fraction
+  of each day's time they cover; flag any train/val day losing > 5%.
 - Event = a snapshot whose top-10 book (any price or size) differs from the previous kept one.
   Report the fraction kept and the median inter-event time.
 - Split by date, chronological: earliest round(0.7 N) days = train, next 2 = val, all later days
@@ -97,6 +97,10 @@ Also report a majority-class baseline.
   plus fees per side in {0, 1, 7.5, 10} bps.
   Report for both models: n trades, hit rate, mean bps/trade (gross, spread-crossed),
   breakeven fee per side, daily PnL and its t-stat.
+- Perfect-foresight row (val and test): trade on the true label with the same rule (enter if
+  the label is up/down, hold k events, no overlap, spread-crossed prices, same fee grid).
+  Report its mean bps per trade and breakeven fee, and each model's mean bps as a fraction of
+  it. No tuning uses this row.
 
 ## Report format after each step
 A short table of numbers read from json, then 2-3 sentences on what they show and anything
@@ -105,7 +109,8 @@ surprising. No claims beyond the numbers.
 ## Decisions (P1)
 1. Data: Tardis free files (see Binance section) replace the live recorder; recorder,
    rec_status, parquet-durability and aggTrade decisions are dropped.
-2. Order by exchange timestamp, keep local_timestamp; exchange-time gaps > 1 s split segments.
+2. Order by exchange timestamp, keep local_timestamp; exchange-time gaps > 30 s split segments
+   (changed from 1 s: the P1 report found all gaps <= 4.02 s, i.e. a quiet book, not outages).
 3. Split: train = earliest round(0.7 N) days, val = next 2, test = the rest; guard tied to
    results/freeze.json (rule, last val date, hashes).
 4. Normalisation: trailing-60-min causal pooled z-score; first hour per day stats only; rows with
@@ -122,3 +127,6 @@ surprising. No claims beyond the numbers.
    authors' Keras code; check against the repo and log differences in NOTES.md.
 10. Binance compute: training window ends subsampled with a stride so one epoch is ~200k windows,
     same ends for both models; val/test evaluated on all valid ends; report the stride.
+11. Trading table gets a perfect-foresight row (true label, same trading rule and costs),
+    reported on val now and on test in P7, with each model's mean bps as a fraction of it.
+    It is never used for tuning.

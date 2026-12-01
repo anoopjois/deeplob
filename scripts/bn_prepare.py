@@ -45,6 +45,7 @@ def process_day(day: str, args) -> dict:
 
     seg = gap_segments(ts, args.max_gap_us)
     rep["gaps"] = gap_stats(ts, day_start, args.max_gap_us)
+    rep["gaps_gt_1s_info"] = gap_stats(ts, day_start, US)  # informational only
     keep = filter_events(X, seg)
     ts_k, X_k, seg_k = ts[keep], X[keep], seg[keep]
     same = seg_k[1:] == seg_k[:-1]
@@ -79,7 +80,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--W", type=int, default=100)
     ap.add_argument("--k", type=int, default=100)
-    ap.add_argument("--max_gap_us", type=int, default=US)
+    ap.add_argument("--max_gap_us", type=int, default=30 * US)
     ap.add_argument("--norm_window_min", type=int, default=60)
     ap.add_argument("--min_trailing", type=int, default=1000)
     ap.add_argument("--train_target", type=int, default=200_000)
