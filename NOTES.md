@@ -73,3 +73,18 @@ Without a periodic `torch.mps.synchronize()`, MPS driver memory grew by about 9.
 step. The first timing run hit an out-of-memory error at roughly 17 GB of driver allocations.
 `train_epoch` now syncs every 50 steps, which keeps driver memory flat (about 1.6 GB) at the same
 speed.
+
+## Decision 13: paper architecture (16/32), overriding "follow the code" (2026-12-01)
+The user decided to implement the paper's 16-filter conv / Inception@32 architecture, because the
+reference numbers come from it. How the repo differs from the paper, by version:
+- Filters: every released version uses 32 conv / 64 Inception filters. That includes the
+  original Keras first release (4adde33, 2020-01), not only the 2021 PyTorch rewrite.
+- BatchNorm: only the 2021 PyTorch rewrite (after every conv). Absent in the Keras versions and
+  the paper.
+- lr: the original Keras code matches the paper (Adam lr 0.01, eps 1). TF v1 and PyTorch use lr 1e-4.
+- Padding: Keras versions use 'same' on the 4x1 convs, as the paper says. PyTorch uses none,
+  so time shrinks.
+- Branch count: 3 in all versions and in the paper, so no difference.
+- Paper text verified for conv filters: only the Fig. 3 caption ("1x2@16 represents a
+  convolutional layer with 16 filters"). "All conv layers 16" is consistent with this and with
+  the 60k-parameter count, but the figure image itself was not read.

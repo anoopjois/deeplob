@@ -134,3 +134,7 @@ surprising. No claims beyond the numbers.
     95% bar. Decision: keep the provided labels as ground truth (as the paper and official
     code do); for straddle dropping and purges treat the k=10 label as looking 10 rows ahead.
     The diagnostic goes into the README limitations.
+13. DeepLOB architecture = the paper's: 16 filters in every conv layer, Inception@32 (32 per
+    branch, 3 branches), LeakyReLU(0.01), no BatchNorm, Adam lr 0.01 eps 1, batch 32. This
+    overrides "follow the code" for filter counts: all released code versions use 32/64 (BatchNorm
+    and lr 1e-4 only in the 2021 PyTorch rewrite). Differences are logged in NOTES.md.
