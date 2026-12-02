@@ -99,4 +99,4 @@ reference numbers come from it. How the repo differs from the paper, by version:
 - Mechanics: scripts/cap_watch.sh polls the per-epoch json and kills the process 20 s after
   epoch 100 is recorded; bn_deeplob.py --finalize checks the checkpoint epoch equals the best
   epoch in the history and that its re-computed val accuracy matches, then writes status "capped".
-- Outcome: PENDING.
+- Outcome: not triggered; seed 0 early-stopped at epoch 53 (patience); best epoch 33.

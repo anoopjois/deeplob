@@ -1,0 +1,20 @@
+{
+  "seed": 0,
+  "conv_filters": 16,
+  "inc_filters": 32,
+  "batch_size": 32,
+  "lr": 0.01,
+  "eps": 1.0,
+  "max_epochs": 200,
+  "patience": 20,
+  "val_batch_size": 4096,
+  "time_only": false,
+  "script": "bn_deeplob.py",
+  "device": "mps",
+  "stride": 54,
+  "alpha": 1.2924498099450583e-05,
+  "n_train_ends": 197384,
+  "n_val_ends": 1200771,
+  "git_hash": "4f9e4dcc250ec46365a583f746f5c9e1ceed73c6",
+  "time": "2026-12-02T09:52:34+00:00"
+}

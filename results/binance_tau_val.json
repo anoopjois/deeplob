@@ -1,0 +1,295 @@
+{
+  "split": "val",
+  "k": 100,
+  "fees_bps": [
+    0.0,
+    1.0,
+    7.5,
+    10.0
+  ],
+  "perfect_foresight": {
+    "n_trades": 9700,
+    "hit_rate": 0.9496907216494845,
+    "mean_gross_bps": 1.7067913881565029,
+    "mean_spread_crossed_bps": 1.7051189005908785,
+    "breakeven_fee_bps_per_side": 0.8525594502954392,
+    "mean_net_bps": {
+      "0.0": 1.7051189005908785,
+      "1.0": -0.29488109940912155,
+      "7.5": -13.294881099409121,
+      "10.0": -18.29488109940912
+    },
+    "daily_pnl_spread_crossed_bps": [
+      6843.605648947467,
+      9696.047686784052
+    ],
+    "daily_pnl_tstat": 5.798418729053618,
+    "per_day": [
+      {
+        "day": "2026-05-01",
+        "n_trades": 4200,
+        "pnl_spread_crossed_bps": 6843.605648947467
+      },
+      {
+        "day": "2026-06-01",
+        "n_trades": 5500,
+        "pnl_spread_crossed_bps": 9696.047686784052
+      }
+    ],
+    "mean_spread_crossed_ci": {
+      "ci95": [
+        1.641931904128884,
+        1.7719786165710298
+      ],
+      "block_len": 22,
+      "acf_lag": 22,
+      "n_boot": 1000,
+      "seed": 0
+    }
+  },
+  "models": {
+    "deeplob": {
+      "tau": 0.8,
+      "tau_selection": {
+        "grid": [
+          {
+            "tau": 0.5,
+            "n_trades": 10250,
+            "mean_spread_crossed_bps": 0.7219604086235151,
+            "mean_gross_bps": 0.7240964961816914,
+            "eligible": true
+          },
+          {
+            "tau": 0.55,
+            "n_trades": 9685,
+            "mean_spread_crossed_bps": 0.8250818344018489,
+            "mean_gross_bps": 0.8272525880474221,
+            "eligible": true
+          },
+          {
+            "tau": 0.6,
+            "n_trades": 9018,
+            "mean_spread_crossed_bps": 0.9288502269878813,
+            "mean_gross_bps": 0.9314465777940795,
+            "eligible": true
+          },
+          {
+            "tau": 0.65,
+            "n_trades": 8311,
+            "mean_spread_crossed_bps": 0.9960182375571771,
+            "mean_gross_bps": 0.9987502972166514,
+            "eligible": true
+          },
+          {
+            "tau": 0.7,
+            "n_trades": 7249,
+            "mean_spread_crossed_bps": 1.0730996807882487,
+            "mean_gross_bps": 1.07612042644747,
+            "eligible": true
+          },
+          {
+            "tau": 0.75,
+            "n_trades": 5086,
+            "mean_spread_crossed_bps": 1.1606306382139782,
+            "mean_gross_bps": 1.163077822892185,
+            "eligible": true
+          },
+          {
+            "tau": 0.8,
+            "n_trades": 1401,
+            "mean_spread_crossed_bps": 1.2718231914660596,
+            "mean_gross_bps": 1.275549528648315,
+            "eligible": true
+          },
+          {
+            "tau": 0.85,
+            "n_trades": 26,
+            "mean_spread_crossed_bps": 1.5290819340214763,
+            "mean_gross_bps": 1.533280873276746,
+            "eligible": false
+          },
+          {
+            "tau": 0.9,
+            "n_trades": 0,
+            "mean_spread_crossed_bps": null,
+            "mean_gross_bps": null,
+            "eligible": false
+          },
+          {
+            "tau": 0.95,
+            "n_trades": 0,
+            "mean_spread_crossed_bps": null,
+            "mean_gross_bps": null,
+            "eligible": false
+          }
+        ],
+        "tau": 0.8,
+        "min_trades": 200,
+        "rule": "max mean spread-crossed bps/trade at 0 fee subject to >= min_trades val trades"
+      },
+      "table": {
+        "n_trades": 1401,
+        "hit_rate": 0.7908636688079943,
+        "mean_gross_bps": 1.275549528648315,
+        "mean_spread_crossed_bps": 1.2718231914660596,
+        "breakeven_fee_bps_per_side": 0.6359115957330298,
+        "mean_net_bps": {
+          "0.0": 1.2718231914660596,
+          "1.0": -0.7281768085339404,
+          "7.5": -13.72817680853394,
+          "10.0": -18.72817680853394
+        },
+        "daily_pnl_spread_crossed_bps": [
+          937.2354510919945,
+          844.5888401519551
+        ],
+        "daily_pnl_tstat": 19.23248215088127,
+        "per_day": [
+          {
+            "day": "2026-05-01",
+            "n_trades": 715,
+            "pnl_spread_crossed_bps": 937.2354510919945
+          },
+          {
+            "day": "2026-06-01",
+            "n_trades": 686,
+            "pnl_spread_crossed_bps": 844.5888401519551
+          }
+        ],
+        "mean_spread_crossed_ci": {
+          "ci95": [
+            1.1650125592897491,
+            1.3782874826234035
+          ],
+          "block_len": 1,
+          "acf_lag": 1,
+          "n_boot": 1000,
+          "seed": 0
+        },
+        "frac_of_perfect_foresight": 0.745885340327488
+      }
+    },
+    "logreg": {
+      "tau": 0.85,
+      "tau_selection": {
+        "grid": [
+          {
+            "tau": 0.5,
+            "n_trades": 6999,
+            "mean_spread_crossed_bps": 0.9866799024052605,
+            "mean_gross_bps": 0.9886175788698013,
+            "eligible": true
+          },
+          {
+            "tau": 0.55,
+            "n_trades": 5747,
+            "mean_spread_crossed_bps": 1.0696519575205012,
+            "mean_gross_bps": 1.071537587003511,
+            "eligible": true
+          },
+          {
+            "tau": 0.6,
+            "n_trades": 4452,
+            "mean_spread_crossed_bps": 1.1395369704223415,
+            "mean_gross_bps": 1.1412245286621314,
+            "eligible": true
+          },
+          {
+            "tau": 0.65,
+            "n_trades": 3137,
+            "mean_spread_crossed_bps": 1.2261010093590052,
+            "mean_gross_bps": 1.2277832288319779,
+            "eligible": true
+          },
+          {
+            "tau": 0.7,
+            "n_trades": 1936,
+            "mean_spread_crossed_bps": 1.2065120861115288,
+            "mean_gross_bps": 1.2084524695547976,
+            "eligible": true
+          },
+          {
+            "tau": 0.75,
+            "n_trades": 1055,
+            "mean_spread_crossed_bps": 1.1440271851778276,
+            "mean_gross_bps": 1.1458960444718382,
+            "eligible": true
+          },
+          {
+            "tau": 0.8,
+            "n_trades": 513,
+            "mean_spread_crossed_bps": 1.2045738921406768,
+            "mean_gross_bps": 1.206009756191361,
+            "eligible": true
+          },
+          {
+            "tau": 0.85,
+            "n_trades": 214,
+            "mean_spread_crossed_bps": 1.3752533035124557,
+            "mean_gross_bps": 1.3766576880767558,
+            "eligible": true
+          },
+          {
+            "tau": 0.9,
+            "n_trades": 86,
+            "mean_spread_crossed_bps": 1.6025518670417214,
+            "mean_gross_bps": 1.6045337620138367,
+            "eligible": false
+          },
+          {
+            "tau": 0.95,
+            "n_trades": 37,
+            "mean_spread_crossed_bps": 1.249166649968433,
+            "mean_gross_bps": 1.2507794696648769,
+            "eligible": false
+          }
+        ],
+        "tau": 0.85,
+        "min_trades": 200,
+        "rule": "max mean spread-crossed bps/trade at 0 fee subject to >= min_trades val trades"
+      },
+      "table": {
+        "n_trades": 214,
+        "hit_rate": 0.705607476635514,
+        "mean_gross_bps": 1.3766576880767558,
+        "mean_spread_crossed_bps": 1.3752533035124557,
+        "breakeven_fee_bps_per_side": 0.6876266517562278,
+        "mean_net_bps": {
+          "0.0": 1.3752533035124557,
+          "1.0": -0.6247466964875443,
+          "7.5": -13.624746696487545,
+          "10.0": -18.624746696487545
+        },
+        "daily_pnl_spread_crossed_bps": [
+          88.3152661814901,
+          205.98894077017536
+        ],
+        "daily_pnl_tstat": 2.501019943333731,
+        "per_day": [
+          {
+            "day": "2026-05-01",
+            "n_trades": 53,
+            "pnl_spread_crossed_bps": 88.3152661814901
+          },
+          {
+            "day": "2026-06-01",
+            "n_trades": 161,
+            "pnl_spread_crossed_bps": 205.98894077017536
+          }
+        ],
+        "mean_spread_crossed_ci": {
+          "ci95": [
+            0.9492980090041389,
+            1.8001513177461843
+          ],
+          "block_len": 1,
+          "acf_lag": 1,
+          "n_boot": 1000,
+          "seed": 0
+        },
+        "frac_of_perfect_foresight": 0.8065439325292132
+      }
+    }
+  },
+  "majority_note": "the trading table covers the two models (spec); the majority baseline is not traded"
+}

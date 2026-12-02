@@ -141,4 +141,4 @@ surprising. No claims beyond the numbers.
 14. Binance DeepLOB compute cap (pre-declared at epoch 41 of seed 0, before any result past it):
     if seed 0 has not early-stopped by epoch 100, the run is stopped after epoch 100 completes
     and the best-val checkpoint already saved is used (scripts/cap_watch.sh,
-    bn_deeplob.py --finalize). Outcome: PENDING.
+    bn_deeplob.py --finalize). Outcome: not triggered; seed 0 early-stopped at epoch 53 (patience); best epoch 33.
