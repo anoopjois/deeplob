@@ -1,0 +1,9 @@
+{
+  "seed": 0,
+  "n_boot": 1000,
+  "val_batch_size": 4096,
+  "script": "bn_test.py",
+  "device": "mps",
+  "git_hash": "c85c352e135ab12acc567c31654a5e71f72655f2",
+  "time": "2026-12-02T13:43:57+00:00"
+}
