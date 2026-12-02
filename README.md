@@ -24,6 +24,23 @@ the README if one is not supported.
 
 ## 2. Data
 
+**Data sources, credits and download.** Neither dataset is redistributed here; `data/` is gitignored.
+- **FI-2010**: A. Ntakaris, M. Magris, J. Kanniainen, M. Gabbouj, A. Iosifidis, "Benchmark
+  Dataset for Mid-Price Forecasting of Limit Order Book Data with Machine Learning Methods",
+  *Journal of Forecasting* (2018), doi:10.1002/for.2543, arXiv:1705.03233. The dataset is
+  released under CC BY 4.0, which requires attribution; this citation is that attribution.
+  Download it from the Fairdata/Etsin record linked from the paper
+  (https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649) and unzip it,
+  nested zips included, so that `data/fi2010/BenchmarkDatasets/NoAuction/` exists. Only the
+  NoAuction Zscore and DecPre files for fold 7 (Train CF_7, Test CF_7/8/9) are read.
+- **Binance BTCUSDT**: historical market data from [Tardis.dev](https://tardis.dev). Tardis
+  provides the first day of each month free for every exchange and data type as CSV files,
+  without an API key
+  ([billing FAQ](https://docs.tardis.dev/faq/billing-and-subscriptions)).
+  `scripts/tardis_download.py` fetches `book_snapshot_25` (and `trades`, unused so far) from
+  `https://datasets.tardis.dev/v1/binance/book_snapshot_25/YYYY/MM/01/BTCUSDT.csv.gz` into
+  `data/tardis/`.
+
 **FI-2010 (Setup 2, NoAuction).** Days 1–7 (`Train_Dst_NoAuction_*_CF_7`) are train, days 8–10
 (`Test_*_CF_7/8/9`) are test. DeepLOB reads the Zscore files (as in the paper); the OFI baseline
 reads the DecPre files. The five stocks are concatenated stock-major; the train file rebuilds

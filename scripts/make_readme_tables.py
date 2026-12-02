@@ -307,7 +307,7 @@ def main() -> None:
 
     # ---------------- fill template ----------------
     tpl = TEMPLATE.read_text()
-    stray = re.findall(r"(?<![\w{.:])\d+\.\d+(?![\w}])", re.sub(r"\{\{[^}]*\}\}", "", tpl))
+    stray = re.findall(r"(?<![\w{.:/])(?<!BY )\d+\.\d+(?![\w}])", re.sub(r"\{\{[^}]*\}\}", "", tpl))
     if stray:
         raise SystemExit(f"template contains hand-typed decimals: {stray}")
     out = re.sub(r"\{\{TABLE:(\w+)\}\}", lambda m: T[m.group(1)], tpl)
