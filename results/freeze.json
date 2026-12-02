@@ -31,8 +31,8 @@
     "2026-11-01"
   ],
   "last_val_date": "2026-06-01",
-  "frozen_at": "2026-12-02T13:11:11+00:00",
-  "git_hash": "1f35e3de7a27c1df035f64c0506cd41ad3c5aa26",
+  "frozen_at": "2026-12-02T13:34:18+00:00",
+  "git_hash": "0870f80c4901ce8daa4daab8d9dacec20c188c5a",
   "chosen": {
     "alpha": 1.2924498099450583e-05,
     "train_stride": 54,
@@ -58,8 +58,8 @@
     "results/binance_deeplob_seed0.config.json": "5d7f5ebb215028a5fff5f65dd77a6f9688c510ad4424789aa11a1b7a88afcd8b",
     "results/binance_baseline_val.json": "e5bb5599854f8f0a293230ae84e87a47e9a7ee90d12e0667c1b68958a4e53492",
     "results/binance_baseline_val.config.json": "9069b471abf765ccc8a4070fdd3fa60311531bcd6c96c9b65e6a491d87378726",
-    "results/binance_tau_val.json": "c19e8eef1a8b7342e74753d7dad710af229f14c314897b01cd1ceb8d7647c676",
-    "results/binance_tau_val.config.json": "b451d8e1864ed885c0698ccb0586145c25ebe0c7f341177a4dce72663ea1f32f",
+    "results/binance_tau_val.json": "c8fa98fec0b92f9d5850eded36ab7b728c29f4a2a74e216ed35be7e8c80e0579",
+    "results/binance_tau_val.config.json": "47b1d9a606a4de723c17dfca20e87bc9fbdeb9dfa949ccb72f75578b155b087d",
     "scripts/bn_prepare.py": "a367566cf0136821a162f64d9c97027c66da4823da2540af5e3ff03e3093588f",
     "CLAUDE.md": "1a1608b5a3318b896d3a76350e0390bcfd9f747031284f36fa20a8a1e86ff976",
     "src/lob/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -75,8 +75,16 @@
     "src/lob/normalize.py": "c693b68f8143573663a65e92f46fcf3785f1cc4819c495e5ad584d0c02f193cc",
     "src/lob/ofi.py": "a190c5037e2e2d0bc577cef79517e12516a6f823df19f992b823ab3e3d75297e",
     "src/lob/tardis.py": "590d5f40b387a6b29e6d8184704b7c73230a056a2111a5ba1cd77c0363c29a7b",
-    "src/lob/trading.py": "5dd158b5c1fab61aaf373c119555d81a45d1e568f979e1a9b78d71f5f906890a",
+    "src/lob/trading.py": "3a3247d68abb6ea86b2bc353e9f80582975c5308a042d10e83b636bccc48b21f",
     "src/lob/train.py": "a16156015f7717aa76d1ffda01832288f00e770ee35f76c3577a1aa810006736",
     "src/lob/windows.py": "ab0b50a70c3d70713e3aec1240322f08faccfdfbf777501b0c9beaefdb7e1c24"
-  }
+  },
+  "previous": [
+    {
+      "frozen_at": "2026-12-02T13:11:11+00:00",
+      "git_hash": "1f35e3de7a27c1df035f64c0506cd41ad3c5aa26",
+      "archived_as": "results/freeze_history/freeze_2026-12-02T131111Z.json",
+      "replaced_because": "trading_table gains oracle total-PnL share (reporting only); src/lob/trading.py hash changed"
+    }
+  ]
 }

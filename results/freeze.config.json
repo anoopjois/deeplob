@@ -1,7 +1,8 @@
 {
   "seed": 0,
   "deeplob_seed": 0,
+  "refreeze": "trading_table gains oracle total-PnL share (reporting only); src/lob/trading.py hash changed",
   "script": "freeze.py",
-  "git_hash": "1f35e3de7a27c1df035f64c0506cd41ad3c5aa26",
-  "time": "2026-12-02T13:11:11+00:00"
+  "git_hash": "0870f80c4901ce8daa4daab8d9dacec20c188c5a",
+  "time": "2026-12-02T13:34:18+00:00"
 }
