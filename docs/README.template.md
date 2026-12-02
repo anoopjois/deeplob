@@ -26,7 +26,8 @@ the README if one is not supported.
 **Data sources, credits and download.** Neither dataset is redistributed here; `data/` is gitignored.
 - **FI-2010**: A. Ntakaris, M. Magris, J. Kanniainen, M. Gabbouj, A. Iosifidis, "Benchmark
   Dataset for Mid-Price Forecasting of Limit Order Book Data with Machine Learning Methods",
-  *Journal of Forecasting* (2018), doi:10.1002/for.2543, arXiv:1705.03233. The dataset is
+  *Journal of Forecasting* (2018), doi:10.1002/for.2543, arXiv:1705.03233; dataset record
+  urn:nbn:fi:csc-kata20170601153214969115 (Fairdata/Etsin). The dataset is
   released under CC BY 4.0, which requires attribution; this citation is that attribution.
   Download it from the Fairdata/Etsin record linked from the paper
   (https://etsin.fairdata.fi/dataset/73eb48d7-4dbc-4a10-a52a-da745b47a649) and unzip it,
