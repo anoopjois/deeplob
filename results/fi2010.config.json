@@ -1,0 +1,10 @@
+{
+  "seed": 0,
+  "deeplob_seed": 0,
+  "expect_best_epoch": 56,
+  "n_boot": 1000,
+  "script": "fi_test.py",
+  "device": "mps",
+  "git_hash": "3f3a046f3eecfcdd8460a65e5f2ca5c7cdeb53b1",
+  "time": "2026-12-02T09:47:47+00:00"
+}
