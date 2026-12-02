@@ -1,0 +1,36 @@
+{
+  "seed": 0,
+  "script": "make_readme_tables.py",
+  "claims_checked": [
+    "FI-2010 DeepLOB is below the paper on all four metrics, by under 2 points",
+    "FI-2010 F1 diff CIs (pooled and per day, wtd and macro) exclude 0",
+    "straddles change FI-2010 DeepLOB accuracy by < 0.1 pp",
+    "FI-2010 test is more stationary-heavy than val",
+    "Binance F1 diff CIs (pooled and every day, wtd and macro) exclude 0",
+    "Binance pooled F1 (wtd) margin is smaller than FI-2010's",
+    "DeepLOB beats logreg on accuracy every Binance test day",
+    "DeepLOB predicted stationary share ranks the test days in the same order as the true share",
+    "DeepLOB over-predicts stationary on the most stationary day and under-predicts it on the least",
+    "every trading row loses at 1 bps per side",
+    "every trading row earns > 0 at zero fee",
+    "oracle breakeven < 1 bp/side",
+    "DeepLOB total-PnL share > logreg's",
+    "per-trade share exceeds total-PnL share for both models (selectivity)",
+    "Binance block length set by the W + k floor",
+    "FI-2010 block length set by the W + k floor",
+    "both DeepLOB runs exceed the 45-min seed rule",
+    "label recomputation below the threshold",
+    "one re-freeze, before any test access"
+  ],
+  "n_values": 106,
+  "tables": [
+    "fi_test",
+    "fi_diff",
+    "bn_cls",
+    "bn_mix",
+    "bn_trade",
+    "bn_fee"
+  ],
+  "git_hash": "40587f2df8cb36bfa4b861217f157749bc1ceead",
+  "time": "2026-12-02T13:52:22+00:00"
+}
