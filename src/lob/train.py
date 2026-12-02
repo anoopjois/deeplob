@@ -56,7 +56,7 @@ def predict_proba(model, Z, ends, W, batch_size=1024) -> np.ndarray:
 
 
 def fit(model, Z, y, ends_tr, ends_va, W, *, batch_size=32, lr=0.01, eps=1.0, max_epochs=200,
-        patience=20, seed=0, log=print, on_improve=None, on_epoch=None) -> dict:
+        patience=20, seed=0, log=print, on_improve=None, on_epoch=None, val_batch_size=1024) -> dict:
     """Train with early stopping on val accuracy; returns history and the best state dict."""
     gen = torch.Generator().manual_seed(seed)
     opt = make_optimizer(model, lr, eps)
@@ -66,7 +66,7 @@ def fit(model, Z, y, ends_tr, ends_va, W, *, batch_size=32, lr=0.01, eps=1.0, ma
         t0 = time.time()
         tr = train_epoch(model, opt, Z, y, ends_tr, W, batch_size, gen)
         t1 = time.time()
-        p = predict_proba(model, Z, ends_va, W)
+        p = predict_proba(model, Z, ends_va, W, val_batch_size)
         va_acc = float((p.argmax(1) == y_va).mean())
         t2 = time.time()
         hist.append(dict(epoch=ep, train_loss=tr["loss"], train_acc=tr["accuracy"], val_acc=va_acc,

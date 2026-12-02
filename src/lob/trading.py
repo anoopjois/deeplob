@@ -52,3 +52,82 @@ def summarise(sc_bps: np.ndarray, gross_bps: np.ndarray, fees=FEES_BPS) -> dict:
                 mean_gross_bps=float(gross_bps.mean()), mean_spread_crossed_bps=m,
                 breakeven_fee_bps_per_side=m / 2,
                 mean_net_bps={str(f): m - 2 * f for f in fees})
+
+
+TAU_GRID = tuple(round(0.50 + 0.05 * i, 2) for i in range(10))
+MIN_VAL_TRADES = 200
+
+
+def signal_from_proba(proba: np.ndarray, tau: float) -> np.ndarray:
+    """+1 if P(up) >= tau, -1 if P(down) >= tau (larger wins on a tie at 0.5), else 0.
+    Columns: 0 = down, 1 = stationary, 2 = up."""
+    up, dn = proba[:, 2] >= tau, proba[:, 0] >= tau
+    both = up & dn
+    s = up.astype(np.int64) - dn.astype(np.int64)
+    s[both] = np.where(proba[both, 2] >= proba[both, 0], 1, -1)
+    return s
+
+
+def run_days(day_data: list[dict], signals: list[np.ndarray], k: int) -> dict:
+    """day_data: per day dict(day, ends (local), ask, bid); signals aligned with ends.
+    Returns pooled per-trade arrays (time order) and per-day PnL."""
+    sc, gr, per_day = [], [], []
+    for dd, s in zip(day_data, signals):
+        r = simulate_day(dd["ends"], s, dd["ask"], dd["bid"], k)
+        sc.append(r["spread_crossed_bps"]); gr.append(r["gross_bps"])
+        per_day.append(dict(day=dd["day"], n_trades=int(len(r["t"])),
+                            pnl_spread_crossed_bps=float(r["spread_crossed_bps"].sum())))
+    return dict(spread_crossed_bps=np.concatenate(sc), gross_bps=np.concatenate(gr), per_day=per_day)
+
+
+def daily_tstat(daily: np.ndarray) -> float | None:
+    daily = np.asarray(daily, float)
+    if len(daily) < 2 or daily.std(ddof=1) == 0:
+        return None
+    return float(daily.mean() / (daily.std(ddof=1) / np.sqrt(len(daily))))
+
+
+def block_bootstrap_mean_ci(x: np.ndarray, n_boot: int = 1000, seed: int = 0, thresh: float = 0.05) -> dict:
+    """Moving-block bootstrap 95% percentile CI of mean(x) over time-ordered trades; block
+    length = smallest lag with ACF < thresh (floor 1)."""
+    from .metrics import acf_block_length, block_bootstrap_indices
+    x = np.asarray(x, float)
+    if len(x) < 2:
+        return dict(ci95=None, block_len=None)
+    bl = acf_block_length(x, floor=1, thresh=thresh)
+    b = min(bl["block_len"], len(x))
+    rng = np.random.default_rng(seed)
+    boots = np.array([x[block_bootstrap_indices(len(x), b, rng)].mean() for _ in range(n_boot)])
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return dict(ci95=[float(lo), float(hi)], block_len=int(b), acf_lag=bl["acf_lag"], n_boot=n_boot, seed=seed)
+
+
+def trading_table(res: dict, oracle_mean_bps: float | None = None, fees=FEES_BPS, n_boot: int = 1000,
+                  seed: int = 0) -> dict:
+    """Summary row: summarise() + daily PnL, its t-stat, mean-bps CI, fraction of perfect foresight."""
+    out = summarise(res["spread_crossed_bps"], res["gross_bps"], fees)
+    daily = np.array([d["pnl_spread_crossed_bps"] for d in res["per_day"]])
+    out.update(daily_pnl_spread_crossed_bps=daily.tolist(), daily_pnl_tstat=daily_tstat(daily),
+               per_day=res["per_day"])
+    if out["n_trades"] > 1:
+        out["mean_spread_crossed_ci"] = block_bootstrap_mean_ci(res["spread_crossed_bps"], n_boot, seed)
+    if oracle_mean_bps and out["n_trades"] > 0:
+        out["frac_of_perfect_foresight"] = out["mean_spread_crossed_bps"] / oracle_mean_bps
+    return out
+
+
+def choose_tau(day_data: list[dict], proba_by_day: list[np.ndarray], k: int, grid=TAU_GRID,
+               min_trades: int = MIN_VAL_TRADES) -> dict:
+    """Decision 5: tau maximising mean spread-crossed bps per trade at 0 fee, >= min_trades."""
+    rows = []
+    for tau in grid:
+        r = run_days(day_data, [signal_from_proba(p, tau) for p in proba_by_day], k)
+        n = len(r["spread_crossed_bps"])
+        rows.append(dict(tau=tau, n_trades=int(n),
+                         mean_spread_crossed_bps=float(r["spread_crossed_bps"].mean()) if n else None,
+                         mean_gross_bps=float(r["gross_bps"].mean()) if n else None,
+                         eligible=bool(n >= min_trades)))
+    ok = [r for r in rows if r["eligible"]]
+    best = max(ok, key=lambda r: r["mean_spread_crossed_bps"]) if ok else None
+    return dict(grid=rows, tau=best["tau"] if best else None, min_trades=min_trades,
+                rule="max mean spread-crossed bps/trade at 0 fee subject to >= min_trades val trades")

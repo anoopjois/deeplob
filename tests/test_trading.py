@@ -29,3 +29,22 @@ def test_summary_breakeven():
     s = summarise(np.array([4., 2.]), np.array([5., 3.]))
     assert s["breakeven_fee_bps_per_side"] == 1.5 and s["mean_net_bps"]["1.0"] == 1.0
     assert s["hit_rate"] == 1.0
+
+
+def test_signal_from_proba_and_choose_tau():
+    import numpy as np
+    from lob.trading import choose_tau, signal_from_proba
+    p = np.array([[0.6, 0.3, 0.1], [0.1, 0.2, 0.7], [0.3, 0.4, 0.3], [0.5, 0.0, 0.5]])
+    assert signal_from_proba(p, 0.5).tolist() == [-1, 1, 0, 1]
+    assert signal_from_proba(p, 0.65).tolist() == [0, 1, 0, 0]
+    # rising book: longs win, confident longs only at the start of the day
+    n = 3000
+    mid = 100 + np.arange(n) * 0.01
+    ask, bid = mid + 0.001, mid - 0.001
+    ends = np.arange(n - 10)
+    pr = np.tile([0.1, 0.2, 0.7], (len(ends), 1))
+    pr[::2] = [0.45, 0.0, 0.55]
+    dd = [dict(day="d", ends=ends, ask=ask, bid=bid)]
+    r = choose_tau(dd, [pr], k=10, min_trades=5)
+    assert r["tau"] is not None and all(g["mean_spread_crossed_bps"] > 0 for g in r["grid"] if g["n_trades"])
+    assert [g for g in r["grid"] if g["tau"] == 0.75][0]["n_trades"] == 0
