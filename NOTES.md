@@ -100,3 +100,19 @@ reference numbers come from it. How the repo differs from the paper, by version:
   epoch 100 is recorded; bn_deeplob.py --finalize checks the checkpoint epoch equals the best
   epoch in the history and that its re-computed val accuracy matches, then writes status "capped".
 - Outcome: not triggered; seed 0 early-stopped at epoch 53 (patience); best epoch 33.
+
+## Re-freeze before the Binance test (2026-12-02)
+- Why: a reporting fix requested before the test run. The per-trade "share of perfect
+  foresight" (model mean bps / oracle mean bps) flatters selective high-tau rules, which pick
+  large moves while the oracle trades every up/down label. trading_table() now also reports the
+  total zero-fee spread-crossed PnL of each row and of the oracle; the headline share is
+  share_of_oracle_total_pnl (model total / oracle total), and the per-trade ratio is kept as the
+  secondary share_of_oracle_mean_bps_per_trade.
+- This changed src/lob/trading.py, which freeze.json hashes, so the old freeze no longer
+  verified. Re-frozen with scripts/freeze.py --refreeze, which refuses if any test day was ever
+  parsed or processed, a test data report exists, or test_log.jsonl has a Binance entry (none
+  did). The old manifest is archived in results/freeze_history/ and listed under "previous" in
+  results/freeze.json.
+- No modelling choice changed: alpha, stride, C, tau per model and the DeepLOB checkpoint are
+  identical (bn_tau.py re-run on val gives the same taus; see binance_tau_val.json).
+- The one-shot test script (scripts/bn_test.py) was written and committed before this freeze.

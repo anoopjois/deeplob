@@ -48,3 +48,16 @@ def test_signal_from_proba_and_choose_tau():
     r = choose_tau(dd, [pr], k=10, min_trades=5)
     assert r["tau"] is not None and all(g["mean_spread_crossed_bps"] > 0 for g in r["grid"] if g["n_trades"])
     assert [g for g in r["grid"] if g["tau"] == 0.75][0]["n_trades"] == 0
+
+
+def test_trading_table_shares():
+    import numpy as np
+    from lob.trading import trading_table
+    orc = dict(spread_crossed_bps=np.array([2.0, 2.0, 2.0, 2.0]), gross_bps=np.zeros(4),
+               per_day=[dict(day="a", n_trades=4, pnl_spread_crossed_bps=8.0)])
+    o = trading_table(orc, None, n_boot=10)
+    m = trading_table(dict(spread_crossed_bps=np.array([3.0]), gross_bps=np.zeros(1),
+                           per_day=[dict(day="a", n_trades=1, pnl_spread_crossed_bps=3.0)]), o, n_boot=10)
+    assert o["total_spread_crossed_bps"] == 8.0
+    assert m["share_of_oracle_total_pnl"] == 3.0 / 8.0
+    assert m["share_of_oracle_mean_bps_per_trade"] == 1.5

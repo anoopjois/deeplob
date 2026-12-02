@@ -19,6 +19,7 @@
       "7.5": -13.294881099409121,
       "10.0": -18.29488109940912
     },
+    "total_spread_crossed_bps": 16539.65333573152,
     "daily_pnl_spread_crossed_bps": [
       6843.605648947467,
       9696.047686784052
@@ -139,6 +140,7 @@
           "7.5": -13.72817680853394,
           "10.0": -18.72817680853394
         },
+        "total_spread_crossed_bps": 1781.8242912439496,
         "daily_pnl_spread_crossed_bps": [
           937.2354510919945,
           844.5888401519551
@@ -166,7 +168,9 @@
           "n_boot": 1000,
           "seed": 0
         },
-        "frac_of_perfect_foresight": 0.745885340327488
+        "oracle_total_spread_crossed_bps": 16539.65333573152,
+        "share_of_oracle_total_pnl": 0.1077304496699805,
+        "share_of_oracle_mean_bps_per_trade": 0.745885340327488
       }
     },
     "logreg": {
@@ -260,6 +264,7 @@
           "7.5": -13.624746696487545,
           "10.0": -18.624746696487545
         },
+        "total_spread_crossed_bps": 294.3042069516655,
         "daily_pnl_spread_crossed_bps": [
           88.3152661814901,
           205.98894077017536
@@ -287,7 +292,9 @@
           "n_boot": 1000,
           "seed": 0
         },
-        "frac_of_perfect_foresight": 0.8065439325292132
+        "oracle_total_spread_crossed_bps": 16539.65333573152,
+        "share_of_oracle_total_pnl": 0.01779385583105687,
+        "share_of_oracle_mean_bps_per_trade": 0.8065439325292132
       }
     }
   },

@@ -3,6 +3,6 @@
   "deeplob_seed": 0,
   "n_boot": 1000,
   "script": "bn_tau.py",
-  "git_hash": "1502fd1df0e59579e91b9a0f5be99e4d6fe37e22",
-  "time": "2026-12-02T13:11:05+00:00"
+  "git_hash": "8a2eeae09a1148dd6994a0f2021df042ac533213-dirty",
+  "time": "2026-12-02T13:33:27+00:00"
 }

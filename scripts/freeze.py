@@ -5,9 +5,12 @@ Writes results/freeze.json with the split rule, last val date, day lists, git ha
 values (alpha, stride, C, tau per model, best epoch, W, k) and sha256 hashes of the
 checkpoints, the val result files and the pipeline code (src/lob/*.py, scripts/bn_prepare.py).
 guard.verify_freeze() re-hashes all of them; any change locks the test days again.
-Refuses to overwrite an existing freeze.json.
+Refuses to overwrite an existing freeze.json, except with --refreeze "<reason>", which is only
+allowed while no test day has ever been parsed or evaluated (no parsed/processed test file, no
+test data report, no Binance entry in test_log.jsonl); the old manifest is archived under
+results/freeze_history/ and listed in the new one.
 
-Usage: .venv/bin/python scripts/freeze.py [--seed 0] [--deeplob_seed 0]
+Usage: .venv/bin/python scripts/freeze.py [--seed 0] [--deeplob_seed 0] [--refreeze REASON]
 """
 from __future__ import annotations
 
@@ -23,10 +26,24 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--deeplob_seed", type=int, default=0)
+    ap.add_argument("--refreeze", default=None, help="reason; only before any test day is touched")
     args = ap.parse_args()
     path = RESULTS / "freeze.json"
+    previous = []
     if path.exists():
-        sys.exit("results/freeze.json already exists; refusing to overwrite")
+        if not args.refreeze:
+            sys.exit("results/freeze.json already exists; refusing to overwrite (see --refreeze)")
+        touched = test_days_touched()
+        if touched:
+            sys.exit(f"refreeze refused: test data already touched: {touched}")
+        old = json.loads(path.read_text())
+        hist = RESULTS / "freeze_history"
+        hist.mkdir(exist_ok=True)
+        arch = hist / f"freeze_{old['frozen_at'].replace(':', '').replace('+0000', 'Z')}.json"
+        dump_json(old, arch)
+        previous = old.get("previous", []) + [dict(frozen_at=old["frozen_at"], git_hash=old["git_hash"],
+                                                   archived_as=str(arch.relative_to(ROOT)),
+                                                   replaced_because=args.refreeze)]
     h = git_hash()
     if h.endswith("-dirty"):
         sys.exit("git tree is dirty (outside results/): commit first")
@@ -57,12 +74,30 @@ def main() -> None:
                           deeplob_seed=args.deeplob_seed, deeplob_best_epoch=dl["best_epoch"],
                           deeplob_stopped_epoch=dl["stopped_epoch"], deeplob_status=dl["status"],
                           deeplob_stop_reason=dl.get("stop_reason")),
-              hashes=hashes)
+              hashes=hashes, previous=previous)
     dump_json(fr, path)
     save_config(path, dict(vars(args), script="freeze.py"))
     guard.verify_freeze()  # must pass immediately
     print(json.dumps(fr["chosen"], indent=1))
     print(f"frozen: {len(hashes)} files hashed, git {h}")
+
+
+def test_days_touched() -> list[str]:
+    """Any evidence that a test day was parsed, processed or evaluated."""
+    from lob.tardis import RAW
+    split = guard.load_split()
+    found = []
+    for day in split["test"]:
+        for p in (RAW / "parsed" / f"{day}.parquet", RAW / "proc" / f"{day}.npz"):
+            if p.exists():
+                found.append(str(p.relative_to(ROOT)))
+    if (RESULTS / "binance_data_report_test.json").exists():
+        found.append("results/binance_data_report_test.json")
+    log = RESULTS / "test_log.jsonl"
+    if log.exists() and any(json.loads(l).get("eval", "").startswith("binance")
+                            for l in log.read_text().splitlines() if l.strip()):
+        found.append("results/test_log.jsonl: binance entry")
+    return found
 
 
 if __name__ == "__main__":

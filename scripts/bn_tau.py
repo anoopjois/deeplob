@@ -58,7 +58,7 @@ def main() -> None:
             raise SystemExit(f"{name}: no tau with >= {sel['min_trades']} val trades; stop and report")
         res = run_days(dd, [signal_from_proba(p, sel["tau"]) for p in pb], K)
         out["models"][name] = dict(tau=sel["tau"], tau_selection=sel,
-                                   table=trading_table(res, oracle_row["mean_spread_crossed_bps"],
+                                   table=trading_table(res, oracle_row,
                                                        n_boot=args.n_boot, seed=args.seed))
         t = out["models"][name]["table"]
         print(f"{name}: tau {sel['tau']} trades {t['n_trades']} mean sc {t.get('mean_spread_crossed_bps')}", flush=True)

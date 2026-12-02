@@ -102,17 +102,26 @@ def block_bootstrap_mean_ci(x: np.ndarray, n_boot: int = 1000, seed: int = 0, th
     return dict(ci95=[float(lo), float(hi)], block_len=int(b), acf_lag=bl["acf_lag"], n_boot=n_boot, seed=seed)
 
 
-def trading_table(res: dict, oracle_mean_bps: float | None = None, fees=FEES_BPS, n_boot: int = 1000,
+def trading_table(res: dict, oracle: dict | None = None, fees=FEES_BPS, n_boot: int = 1000,
                   seed: int = 0) -> dict:
-    """Summary row: summarise() + daily PnL, its t-stat, mean-bps CI, fraction of perfect foresight."""
+    """Summary row: summarise() + total zero-fee spread-crossed PnL, daily PnL, its t-stat,
+    mean-bps CI and, given the oracle (perfect-foresight) row, two shares of it:
+      share_of_oracle_total_pnl        = total / oracle total            (headline)
+      share_of_oracle_mean_bps_per_trade = mean per trade / oracle mean  (secondary; flatters
+                                           selective, high-tau rules)"""
     out = summarise(res["spread_crossed_bps"], res["gross_bps"], fees)
+    out["total_spread_crossed_bps"] = float(np.sum(res["spread_crossed_bps"]))
     daily = np.array([d["pnl_spread_crossed_bps"] for d in res["per_day"]])
     out.update(daily_pnl_spread_crossed_bps=daily.tolist(), daily_pnl_tstat=daily_tstat(daily),
                per_day=res["per_day"])
     if out["n_trades"] > 1:
         out["mean_spread_crossed_ci"] = block_bootstrap_mean_ci(res["spread_crossed_bps"], n_boot, seed)
-    if oracle_mean_bps and out["n_trades"] > 0:
-        out["frac_of_perfect_foresight"] = out["mean_spread_crossed_bps"] / oracle_mean_bps
+    if oracle is not None:
+        out["oracle_total_spread_crossed_bps"] = oracle["total_spread_crossed_bps"]
+        out["share_of_oracle_total_pnl"] = out["total_spread_crossed_bps"] / oracle["total_spread_crossed_bps"]
+        if out["n_trades"] > 0:
+            out["share_of_oracle_mean_bps_per_trade"] = (out["mean_spread_crossed_bps"]
+                                                         / oracle["mean_spread_crossed_bps"])
     return out
 
 
