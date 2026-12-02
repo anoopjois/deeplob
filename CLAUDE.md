@@ -138,3 +138,7 @@ surprising. No claims beyond the numbers.
     branch, 3 branches), LeakyReLU(0.01), no BatchNorm, Adam lr 0.01 eps 1, batch 32. This
     overrides "follow the code" for filter counts: all released code versions use 32/64 (BatchNorm
     and lr 1e-4 only in the 2021 PyTorch rewrite). Differences are logged in NOTES.md.
+14. Binance DeepLOB compute cap (pre-declared at epoch 41 of seed 0, before any result past it):
+    if seed 0 has not early-stopped by epoch 100, the run is stopped after epoch 100 completes
+    and the best-val checkpoint already saved is used (scripts/cap_watch.sh,
+    bn_deeplob.py --finalize). Outcome: PENDING.

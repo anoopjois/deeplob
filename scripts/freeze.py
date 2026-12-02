@@ -33,7 +33,7 @@ def main() -> None:
 
     split = guard.load_split()
     dl = json.loads((RESULTS / f"binance_deeplob_seed{args.deeplob_seed}.json").read_text())
-    if dl.get("status") != "done":
+    if dl.get("status") not in ("done", "capped"):
         sys.exit("DeepLOB training has not finished")
     bl = json.loads((RESULTS / "binance_baseline_val.json").read_text())
     tau = json.loads((RESULTS / "binance_tau_val.json").read_text())
@@ -55,7 +55,8 @@ def main() -> None:
                           C=bl["logreg"]["C"], majority_cls=bl["majority"]["cls"],
                           tau_deeplob=tau["models"]["deeplob"]["tau"], tau_logreg=tau["models"]["logreg"]["tau"],
                           deeplob_seed=args.deeplob_seed, deeplob_best_epoch=dl["best_epoch"],
-                          deeplob_stopped_epoch=dl["stopped_epoch"]),
+                          deeplob_stopped_epoch=dl["stopped_epoch"], deeplob_status=dl["status"],
+                          deeplob_stop_reason=dl.get("stop_reason")),
               hashes=hashes)
     dump_json(fr, path)
     save_config(path, dict(vars(args), script="freeze.py"))

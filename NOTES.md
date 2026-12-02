@@ -88,3 +88,15 @@ reference numbers come from it. How the repo differs from the paper, by version:
 - Paper text verified for conv filters: only the Fig. 3 caption ("1x2@16 represents a
   convolutional layer with 16 filters"). "All conv layers 16" is consistent with this and with
   the 60k-parameter count, but the figure image itself was not read.
+
+## Binance DeepLOB compute cap (Decision 14)
+- Declared while seed 0 was at epoch 41 (val acc still creeping up ~0.001 per few epochs;
+  epochs had slowed from ~2.3 to ~4 min, mostly the 1.2M-end val pass). Remaining budget to
+  the 200-epoch maximum would have been ~10 h.
+- Rule: if not early-stopped by epoch 100, stop after epoch 100 completes; use the best-val
+  checkpoint saved on the last improvement. Selection is still purely on val accuracy (the
+  best epoch <= 100), so no test information enters. The cap is not in the paper.
+- Mechanics: scripts/cap_watch.sh polls the per-epoch json and kills the process 20 s after
+  epoch 100 is recorded; bn_deeplob.py --finalize checks the checkpoint epoch equals the best
+  epoch in the history and that its re-computed val accuracy matches, then writes status "capped".
+- Outcome: PENDING.
