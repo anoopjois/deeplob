@@ -37,7 +37,8 @@ def days_for(part: str) -> list[str]:
     return list(split[part])
 
 
-def stacked(parts=("train", "val"), stride: int | None = None, with_ofi: bool = False) -> dict:
+def stacked(parts=("train", "val"), stride: int | None = None, with_ofi: bool = False,
+            with_z: bool = True) -> dict:
     """Concatenate days of the given parts (in time order) into one row space.
 
     Returns Z [N, 40] float32, y [N] int64 (-1 off the label support), day_of_row, and per part:
@@ -52,19 +53,21 @@ def stacked(parts=("train", "val"), stride: int | None = None, with_ofi: bool = 
         ends_p, day_p, ofi_p = [], [], []
         for day in days_for(part):
             z = load_day(day)
-            Z, l, ends = z["Z"].astype(np.float32), z["l"], z["ends"]
+            l, ends = z["l"], z["ends"]
             y = np.full(len(l), -1, dtype=np.int64)
             y[ends] = label(l[ends], alpha)
-            Zs.append(Z); ys.append(y)
+            ys.append(y)
+            if with_z:
+                Zs.append(z["Z"].astype(np.float32))
             ends_p.append(ends + off); day_p.append(np.full(len(ends), len(days)))
             if with_ofi:
                 ofi_p.append(ofi_features(mlofi(z["X"]), ends, W))
             days.append(day)
-            off += len(Z)
+            off += len(l)
         e, d = np.concatenate(ends_p), np.concatenate(day_p)
         sel = slice(None, None, stride) if part == "train" else slice(None)
         out[f"ends_{part}"], out[f"day_{part}"] = e[sel], d[sel]
         if with_ofi:
             out[f"ofi_{part}"] = np.vstack(ofi_p)[sel]
-    out.update(Z=np.vstack(Zs), y=np.concatenate(ys), days=days, alpha=alpha, stride=stride)
+    out.update(Z=np.vstack(Zs) if with_z else None, y=np.concatenate(ys), days=days, alpha=alpha, stride=stride)
     return out

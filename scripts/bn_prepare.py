@@ -3,7 +3,10 @@
 Writes data/tardis/proc/<day>.npz per day and results/binance_data_report.json.
 Never touches test days (guard enforced inside tardis.parse_book).
 
-Usage: .venv/bin/python scripts/bn_prepare.py [--seed 0]
+--split test (only after the freeze; the guard refuses before) processes the test days with the
+same pipeline and the frozen train alpha, writing results/binance_data_report_test.json.
+
+Usage: .venv/bin/python scripts/bn_prepare.py [--seed 0] [--split trainval|test]
 """
 from __future__ import annotations
 
@@ -75,6 +78,29 @@ def process_day(day: str, args) -> dict:
     return rep, l[ends], hor
 
 
+def prepare_test(args) -> None:
+    """Test days, after the freeze: same per-day pipeline, frozen train alpha."""
+    fr = guard.verify_freeze()
+    alpha = fr["chosen"]["alpha"]
+    out = dict(split="test", alpha_frozen=alpha, days=[])
+    ls, hors = [], []
+    for day in fr["test"]:
+        rep, l_e, hor = process_day(day, args)
+        rep["split"] = "test"
+        out["days"].append(rep)
+        ls.append(l_e); hors.append(hor)
+        print(f"{day} test: rows {rep['n_rows_raw']:,} kept {rep['frac_kept']:.3f} "
+              f"gaps {rep['gaps']['n_gaps']} ends {rep['n_valid_ends']:,} [{rep['seconds']:.0f}s]", flush=True)
+    y = label(np.concatenate(ls), alpha)
+    out["aggregate"] = dict(
+        n_days=len(out["days"]), n_rows_raw=sum(d["n_rows_raw"] for d in out["days"]),
+        n_kept=sum(d["n_kept"] for d in out["days"]), n_gaps=sum(d["gaps"]["n_gaps"] for d in out["days"]),
+        rows_dropped_min_trailing=sum(d["rows_dropped_min_trailing"] for d in out["days"]),
+        n_valid_ends=int(len(y)), median_horizon_s=float(np.median(np.concatenate(hors))),
+        class_frac=dict(down=float((y == 0).mean()), stationary=float((y == 1).mean()), up=float((y == 2).mean())))
+    write_result_json("binance_data_report_test", out, dict(vars(args), script="bn_prepare.py"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
@@ -85,8 +111,11 @@ def main() -> None:
     ap.add_argument("--min_trailing", type=int, default=1000)
     ap.add_argument("--train_target", type=int, default=200_000)
     ap.add_argument("--gap_flag_frac", type=float, default=0.05)
+    ap.add_argument("--split", default="trainval", choices=["trainval", "test"])
     args = ap.parse_args()
     seed_everything(args.seed)
+    if args.split == "test":
+        return prepare_test(args)
 
     split = guard.load_split()
     out = dict(split={k: split[k] for k in ("rule", "n_days", "train", "val", "last_val_date")},
